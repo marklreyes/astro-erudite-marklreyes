@@ -39,3 +39,15 @@ export const SOCIAL_LINKS: Link[] = [
   { href: 'mr@marklreyes.com', label: 'Email' },
   { href: '/rss.xml', label: 'RSS' },
 ]
+
+// Shown first in the rotating job title.
+export const DEFAULT_ROLE = 'Digital Technologist'
+
+// Tracking (in em) makes each title as wide as DEFAULT_ROLE, so the
+// gap after it stays the same. Re-measure it if a title or the font changes.
+export const ROLES = [
+  { title: 'Front End Engineer', tracking: 0.026 },
+  { title: 'Jiu Jitsu Instructor', tracking: 0.021 },
+  { title: 'Podcast Producer', tracking: 0.06 },
+  { title: 'Marketing Specialist', tracking: -0.0195 },
+]

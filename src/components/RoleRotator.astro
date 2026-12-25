@@ -1,0 +1,57 @@
+---
+import { DEFAULT_ROLE, ROLES } from '@/consts'
+import { cn } from '@/lib/utils'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+
+// Timing in ms. Each title starts fading in LAG after the previous one starts
+// fading out, so the spot is never left blank.
+const STEP = 2000
+const FADE = 600
+const LAG = 150
+
+const cycle = (ROLES.length + 1) * STEP
+const percent = (ms: number) => `${(ms / cycle) * 100}%`
+
+// Keyframe stops depend on how many titles share the loop, so the CSS is built
+// here. One shared cell and opacity only, so the text around it never moves.
+const css = `[data-role-rotator] > span {
+  grid-area: 1 / 1;
+  animation: role-cycle ${cycle}ms ease-in-out infinite;
+}
+[data-role-rotator][data-paused] > span {
+  animation-play-state: paused;
+}
+@keyframes role-cycle {
+  0% { opacity: 0 }
+  ${percent(FADE)}, ${percent(STEP - LAG)} { opacity: 1 }
+  ${percent(STEP - LAG + FADE)}, 100% { opacity: 0 }
+}`
+
+// The negative offset starts the loop with the default title fully visible.
+const delay = (position: number) =>
+  `animation-delay: ${position * STEP - FADE}ms`
+---
+
+<style is:inline set:html={css}></style>
+<span
+  class={cn('inline-grid whitespace-nowrap font-semibold', className)}
+  data-role-rotator
+>
+  <span style={delay(0)}>{DEFAULT_ROLE}</span>
+  {
+    ROLES.map(({ title, tracking }, i) => (
+      <span
+        class="select-none opacity-0"
+        style={`${delay(i + 1)}; letter-spacing: ${tracking}em`}
+        aria-hidden="true"
+      >
+        {title}
+      </span>
+    ))
+  }
+</span>

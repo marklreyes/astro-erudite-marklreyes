@@ -1,6 +1,8 @@
 ---
 import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Container from '@/components/Container.astro'
+import RoleRotator from '@/components/RoleRotator.astro'
+import RoleRotatorToggle from '@/components/RoleRotatorToggle.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import Link from '@/components/Link.astro'
@@ -31,21 +33,24 @@ const {
 		<Breadcrumbs items={[{ label: 'Links', icon: 'lucide:info' }]} />
 		<section class="w-full max-w-md mx-auto mt-8 space-y-4">
 			<div class="flex justify-center mb-4">
-				<Link href="/about">
-					<AvatarComponent
-					client:load
-					src={avatar}
-					alt={`Avatar of ${name}`}
-					fallback={name[0]}
-					className={cn(
-					  'size-32 rounded-md',
-					  !linkDisabled &&
-						'transition-shadow duration-300 hover:cursor-pointer hover:ring-2 hover:ring-primary',
-					)}
-				  />
-				</Link>
+				<div class="relative">
+					<Link href="/about" class="block">
+						<AvatarComponent
+						client:load
+						src={avatar}
+						alt={`Avatar of ${name}`}
+						fallback={name[0]}
+						className={cn(
+						  'size-32 rounded-md',
+						  !linkDisabled &&
+							'transition-shadow duration-300 hover:cursor-pointer hover:ring-2 hover:ring-primary',
+						)}
+					  />
+					</Link>
+					<RoleRotatorToggle class="absolute bottom-1.5 right-1.5 bg-background/90 p-2 text-foreground shadow-sm" />
+				</div>
 			</div>
-			<h1 class="text-xl font-bold text-center mb-6">Digital Technologist Blending Code, Storytelling, and Culture</h1>
+			<h1 class="text-xl font-bold text-center mb-6"><RoleRotator class="font-bold" /> Blending Code, Storytelling, and Culture</h1>
 			<Link href="/contact" class="block w-full py-3 px-4 bg-white text-black text-left font-medium rounded-lg transition-colors duration-200">
 				<div class="flex items-center justify-start w-full">
 					<Icon name="lucide:mail" class="size-4 mr-2" />

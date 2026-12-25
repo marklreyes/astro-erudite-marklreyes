@@ -1,0 +1,78 @@
+---
+import { cn } from '@/lib/utils'
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<button
+  type="button"
+  data-role-toggle
+  aria-label="Pause job titles"
+  title="Pause job titles"
+  class={cn(
+    'inline-flex items-center justify-center rounded-full p-1 text-sm hover:bg-muted hover:text-accent-foreground',
+    className,
+  )}
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <g data-icon="pause">
+      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+    </g>
+    <polygon data-icon="play" class="hidden" points="6 3 20 12 6 21 6 3"
+    ></polygon>
+  </svg>
+</button>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const button = document.querySelector<HTMLButtonElement>(
+      '[data-role-toggle]',
+    )
+    const rotator = document.querySelector<HTMLElement>('[data-role-rotator]')
+    if (!button || !rotator) return
+
+    let paused = false
+
+    // Let a crossfade finish first, so it never freezes on two titles at once.
+    const pauseWhenSettled = () => {
+      if (!paused) return
+      const settled = [...rotator.children].some(
+        (title) => getComputedStyle(title).opacity === '1',
+      )
+      if (settled) rotator.dataset.paused = ''
+      else requestAnimationFrame(pauseWhenSettled)
+    }
+
+    button.addEventListener('click', () => {
+      paused = !paused
+      const label = `${paused ? 'Play' : 'Pause'} job titles`
+      button.title = label
+      button.setAttribute('aria-label', label)
+      button
+        .querySelector('[data-icon="pause"]')
+        ?.classList.toggle('hidden', paused)
+      button
+        .querySelector('[data-icon="play"]')
+        ?.classList.toggle('hidden', !paused)
+
+      if (paused) pauseWhenSettled()
+      else delete rotator.dataset.paused
+    })
+  })
+</script>
