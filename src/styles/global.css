@@ -167,7 +167,7 @@
 
           /* Highlighted characters */
           [data-highlighted-chars] > span {
-            @apply bg-muted-foreground/40 py-[7px];
+            @apply bg-muted-foreground/40 py-[7px] dark:bg-muted-foreground/30;
           }
 
           /* Diff lines */
