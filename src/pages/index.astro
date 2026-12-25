@@ -2,6 +2,8 @@
 import BlogCard from '@/components/BlogCard.astro'
 import Container from '@/components/Container.astro'
 import Link from '@/components/Link.astro'
+import RoleRotator from '@/components/RoleRotator.astro'
+import RoleRotatorToggle from '@/components/RoleRotatorToggle.astro'
 import { buttonVariants } from '@/components/ui/button'
 import {
   Card,
@@ -48,6 +50,7 @@ const blog = (await getCollection('blog'))
 										<path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
 									</svg>
 								</button>
+								<RoleRotatorToggle />
 								/ˌmʌl.tiˈhaɪ.fə.nət/ &bull; <span class="font-semibold">noun</span>
           <script>
 						document.addEventListener('astro:page-load', () => {
@@ -76,7 +79,7 @@ const blog = (await getCollection('blog'))
 						</Link>
           </p>
           <p>
-						I'm a Digital Technologist caught up in JavaScript, Jiu Jitsu, Podcasting, and Advocacy. Currently in the trenches of React, Astro, Angular, AI agents, and content creation.
+						I'm a <RoleRotator /> caught up in JavaScript, Grappling, Podcasting, and Advocacy. Currently in the trenches of React, Astro, Angular, AI agents, and content creation.
 					</p>
         </CardContent>
       </Card>
