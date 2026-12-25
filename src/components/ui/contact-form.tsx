@@ -10,6 +10,8 @@ const ContactForm = () => {
 		e.preventDefault();
 		// Set submitting to true at the start
 		setSubmitting(true);
+		// Clear any error from a previous attempt
+		setResponseMessage('');
 
 		try {
 		  const form = e.target as HTMLFormElement;
@@ -54,7 +56,10 @@ const ContactForm = () => {
 				<div className="mt-8 p-4 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 rounded-md">
 					<p>{responseMessage}</p>
 					<button
-						onClick={() => setFormSubmitted(false)}
+						onClick={() => {
+							setFormSubmitted(false);
+							setResponseMessage('');
+						}}
 						className="mt-4 px-4 py-2 text-white dark:text-black bg-primary hover:bg-primary/90 rounded-md"
 					>
 						Send another message
@@ -111,6 +116,12 @@ const ContactForm = () => {
 							className="w-full px-4 py-2 border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-primary"
 						></textarea>
 					</div>
+					{/* Only errors reach here: success replaces the form */}
+					{responseMessage && (
+						<p role="alert" className="text-sm font-medium text-red-700 dark:text-red-400">
+							{responseMessage}
+						</p>
+					)}
 					<button
 						type="submit"
 						disabled={submitting}
