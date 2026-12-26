@@ -72,7 +72,7 @@ const blog = (await getCollection('blog'))
         </CardHeader>
         <CardContent>
           <p class="mb-2 text-sm text-muted-foreground">
-						A person with multiple professions or skills, often described with hyphenated roles.
+						<span data-shine>Someone who holds several jobs, roles, or creative skills at once.</span>
 						<Link href="/about" class="font-bold relative inline-block group">
 							<span class="relative z-10 transition-colors duration-300">See example.</span>
 							<span class="absolute inset-0 rounded-sm bg-accent/20 opacity-0 group-hover:opacity-100 transition-all duration-500 blur-[1px]"></span>
@@ -109,3 +109,58 @@ const blog = (await getCollection('blog'))
     </section>
   </Container>
 </Layout>
+
+<style>
+  /* One soft band of the main text color sweeps through the muted text. It ends
+     before the job titles start their first crossfade, about 2s after load. */
+  [data-shine='on'] {
+    color: transparent;
+    background: linear-gradient(
+        90deg,
+        hsl(var(--muted-foreground)) 40%,
+        hsl(var(--foreground)) 50%,
+        hsl(var(--muted-foreground)) 60%
+      )
+      100% 0 / 250% 100% no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 1.2s ease-in-out 0.5s both;
+  }
+
+  @keyframes shine {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+</style>
+
+<script>
+  const KEY = 'definition-shine'
+  let played = false
+
+  // Plays once per visit, then returns the text to its normal styles.
+  const shine = () => {
+    const text = document.querySelector<HTMLElement>('[data-shine]')
+    if (!text || played) return
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    played = true
+    try {
+      if (sessionStorage.getItem(KEY)) return
+      sessionStorage.setItem(KEY, '1')
+    } catch {
+      // Storage is blocked, so `played` covers this page session.
+    }
+
+    text.addEventListener('animationend', () => delete text.dataset.shine, {
+      once: true,
+    })
+    text.dataset.shine = 'on'
+  }
+
+  shine()
+  document.addEventListener('astro:page-load', shine)
+</script>
