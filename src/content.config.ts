@@ -41,6 +41,7 @@ const authors = defineCollection({
 			twitter: z.string().url().optional(),
 			github: z.string().url().optional(),
 			calendly: z.string().url().optional(),
+			coffee: z.string().url().optional(),
 			scrum: image().optional(),
 			scrumText: z.string().optional(),
 			scrumUrl: z.string().url().optional(),

@@ -1,10 +1,29 @@
 ---
 import Container from '@/components/Container.astro'
 import { Separator } from '@/components/ui/separator'
-import { SOCIAL_LINKS } from '@/consts'
 import Link from './Link.astro'
 import SocialIcons from './SocialIcons.astro'
 import { parseMarkdownBadge } from '@/lib/markdown-badge'
+import { getSocialLinks } from '@/lib/social-links'
+import { getEntry } from 'astro:content'
+
+interface Props {
+  // Profile links the page already shows, so the footer doesn't repeat them.
+  omitLinks?: 'all' | string[]
+}
+
+const { omitLinks = [] } = Astro.props
+
+const author = await getEntry('authors', 'marklreyes')
+const links = [
+  // Skip the website link, since visitors are already on it.
+  ...(author && omitLinks !== 'all'
+    ? getSocialLinks(author.data).filter(
+        ({ label }) => label !== 'Website' && !omitLinks.includes(label),
+      )
+    : []),
+  { href: '/rss.xml', label: 'RSS' },
+]
 
 const statusBadge = '[![Netlify Status](https://api.netlify.com/api/v1/badges/49e4824b-49bb-4830-8c3a-c3ed3b17b469/deploy-status)](https://app.netlify.com/projects/marklreyes/deploys)';
 
@@ -31,7 +50,7 @@ const parsedBadgeStatus = parseMarkdownBadge(statusBadge);
           &copy; {new Date().getFullYear()} All rights reserved.
         </span>
       </div>
-      <SocialIcons links={SOCIAL_LINKS} />
+      <SocialIcons links={links} />
     </div>
     <p class="mt-3 text-center text-xs text-muted-foreground italic">
       Thoughts and opinions expressed here are my own and do not represent those of any employer or organization.
