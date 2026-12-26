@@ -98,6 +98,10 @@ export const NAV_LINKS: Link[] = [
 
 The profile links in the author card and footer come from your author file in `src/content/authors`. Pages that already show some of those links can leave them out of the footer with the `omitFooterLinks` prop on `Layout`.
 
+### Holiday ornaments
+
+On US holidays the header shows a small drawing beside the signature. The dates are in `src/lib/holidays.ts` and the drawings are in `brand/source/holidays`. To preview one at any time of year, add its id to an address, such as `/?holiday=halloween`.
+
 ### Color Palette
 
 Colors are defined in `src/styles/global.css` in [<abbr title="Hue, Saturation, Lightness">HSL</abbr> format](https://en.wikipedia.org/wiki/HSL_and_HSV), using the [shadcn/ui](https://ui.shadcn.com/) convention:
