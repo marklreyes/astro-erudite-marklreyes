@@ -1,7 +1,7 @@
 ---
 import Link from '@/components/Link.astro'
 import AvatarComponent from '@/components/ui/avatar'
-import type { Link as SocialLink } from '@/consts'
+import { getSocialLinks } from '@/lib/social-links'
 import { cn } from '@/lib/utils'
 import type { CollectionEntry } from 'astro:content'
 import SocialIcons from './SocialIcons.astro'
@@ -29,22 +29,9 @@ const {
 	hubspotAcademyText,
 	hubspotAcademyUrl,
   pronouns,
-  github,
-	calendly,
-  twitter,
-  linkedin,
-  website,
-  mail,
 } = author.data
 
-const socialLinks: SocialLink[] = [
-  website && { href: website, label: 'Website' },
-  github && { href: github, label: 'GitHub' },
-  twitter && { href: twitter, label: 'Twitter' },
-  linkedin && { href: linkedin, label: 'LinkedIn' },
-  calendly && { href: calendly, label: 'Calendly' },
-  mail && { href: mail, label: 'Email' },
-].filter(Boolean) as SocialLink[]
+const socialLinks = getSocialLinks(author.data)
 ---
 
 <div

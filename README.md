@@ -94,14 +94,9 @@ export const NAV_LINKS: Link[] = [
   { href: '/about', label: 'about' },
   { href: '/tags', label: 'tags' },
 ]
-
-export const SOCIAL_LINKS: Link[] = [
-  { href: 'https://www.linkedin.com/in/marklreyes', label: 'LinkedIn' },
-  { href: 'https://github.com/marklreyes', label: 'GitHub' },
-  { href: 'mr@marklreyes.com', label: 'Email' },
-  { href: '/rss.xml', label: 'RSS' },
-]
 ```
+
+The profile links in the author card and footer come from your author file in `src/content/authors`. Pages that already show some of those links can leave them out of the footer with the `omitFooterLinks` prop on `Layout`.
 
 ### Color Palette
 

@@ -28,7 +28,7 @@ const {
   avatar,
 } = author.data
 ---
-<Layout title="Links" description={SITE.DESCRIPTION}>
+<Layout title="Links" description={SITE.DESCRIPTION} omitFooterLinks={['Calendly', 'Coffee']}>
 	<Container class="flex flex-col gap-y-6">
 		<Breadcrumbs items={[{ label: 'Links', icon: 'lucide:info' }]} />
 		<section class="w-full max-w-md mx-auto mt-8 space-y-4">

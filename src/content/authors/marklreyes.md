@@ -19,6 +19,7 @@ website: 'https://marklreyes.com'
 linkedin: 'https://linkedin.com/in/marklreyes'
 github: 'https://github.com/marklreyes'
 calendly: 'https://calendly.com/markreyes'
+coffee: 'https://buymeacoffee.com/markreyes'
 mail: 'mr@marklreyes.com'
 ---
 
