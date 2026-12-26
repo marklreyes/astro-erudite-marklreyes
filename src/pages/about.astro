@@ -3,6 +3,8 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro'
 import Container from '@/components/Container.astro'
 import ProjectCard from '@/components/ProjectCard.astro'
 import AuthorCard from '@/components/AuthorCard.astro'
+import RoleRotator from '@/components/RoleRotator.astro'
+import RoleRotatorToggle from '@/components/RoleRotatorToggle.astro'
 import { SITE } from '@/consts'
 import Layout from '@/layouts/Layout.astro'
 import { getCollection } from 'astro:content'
@@ -35,7 +37,8 @@ const authors = await getCollection('authors')
         </div>
 		<div class="prose prose-neutral mb-8 dark:prose-invert">
 			<p class="font-semibold">
-				I’m a Digital Technologist blending code, storytelling, and culture — building digital experiences that are performant, accessible, and human-centered.
+				I’m a <RoleRotator /> blending code, storytelling, and culture — building digital experiences that are performant, accessible, and human-centered.
+				<RoleRotatorToggle class="align-middle text-muted-foreground" />
 			</p>
 			<p>
 				I didn't start out as an engineer. My early years were in paid search and web content — figuring out what made people click, convert, and come back. That curiosity eventually pulled me deeper into the code behind those experiences, and I've been building at that intersection ever since. It's a background that comes in handy when the work requires more than just shipping features.
