@@ -111,7 +111,7 @@ export const HOLIDAYS: Holiday[] = [
   {
     id: 'independence-day',
     name: 'Independence Day',
-    darkAccent: '#7fa9f5',
+    darkAccent: '#f04a58',
     playful: true,
     dates: (year) => leadingUpTo(new Date(year, JUL, 4), 2),
   },
@@ -143,7 +143,7 @@ export const HOLIDAYS: Holiday[] = [
   {
     id: 'thanksgiving',
     name: 'Thanksgiving',
-    darkAccent: '#f08a4b',
+    darkAccent: '#e07a35',
     playful: true,
     dates: (year) => leadingUpTo(nthWeekday(year, NOV, THURSDAY, 4), 3),
   },
