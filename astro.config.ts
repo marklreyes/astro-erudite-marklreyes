@@ -1,4 +1,4 @@
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import mdx from '@astrojs/mdx'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
@@ -38,36 +38,48 @@ export default defineConfig({
 
   markdown: {
     syntaxHighlight: false,
-    rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        {
-          target: '_blank',
-          rel: ['nofollow', 'noreferrer', 'noopener'],
-        },
-      ],
-      rehypeHeadingIds,
-      rehypeKatex,
-      sectionize,
-      [
-        rehypePrettyCode,
-        {
-          theme: {
-            light: 'github-light-high-contrast',
-            dark: 'github-dark-high-contrast',
+    processor: unified({
+      rehypePlugins: [
+        [
+          rehypeExternalLinks,
+          {
+            target: '_blank',
+            rel: ['nofollow', 'noreferrer', 'noopener'],
           },
-          transformers: [
-            transformerNotationDiff(),
-            transformerMetaHighlight(),
-            transformerCopyButton({
-              visibility: 'hover',
-              feedbackDuration: 1000,
-            }),
-          ],
-        },
+        ],
+        rehypeHeadingIds,
+        rehypeKatex,
+        sectionize,
+        [
+          rehypePrettyCode,
+          {
+            theme: {
+              light: 'github-light-high-contrast',
+              dark: 'github-dark-high-contrast',
+            },
+            transformers: [
+              transformerNotationDiff(),
+              transformerMetaHighlight(),
+              transformerCopyButton({
+                visibility: 'hover',
+                feedbackDuration: 1000,
+              }),
+            ],
+          },
+        ],
       ],
-    ],
-    remarkPlugins: [remarkToc, remarkMath, remarkEmoji],
+      remarkPlugins: [remarkToc, remarkMath, remarkEmoji],
+    }),
+  },
+
+  // Keep the spaces between inline elements, which Astro 7 strips by default.
+  compressHTML: true,
+
+  vite: {
+    build: {
+      // Keep the CSS prefixes that older Safari versions need.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'],
+    },
   },
 
   server: {
