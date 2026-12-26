@@ -9,6 +9,7 @@
     "build": "astro build && cp _redirects dist/_redirects",
     "preview": "astro preview",
     "astro": "astro",
+    "brand": "node scripts/export-brand.mjs",
     "prettier": "prettier --write ."
   },
   "dependencies": {
