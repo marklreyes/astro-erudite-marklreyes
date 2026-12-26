@@ -1,5 +1,6 @@
 ---
 import Container from '@/components/Container.astro'
+import HolidayOrnament from '@/components/HolidayOrnament.astro'
 import Link from '@/components/Link.astro'
 import MobileMenu from '@/components/ui/mobile-menu'
 import { ModeToggle } from '@/components/ui/mode-toggle'
@@ -14,13 +15,16 @@ import Signature from '../../brand/source/signature-stroke.svg'
   <Container>
     <div class="flex flex-wrap items-center justify-between gap-4 py-4">
       <div class="flex flex-col gap-1">
-        <Link
-          href="/"
-          class="flex-shrink-0 transition-colors duration-300 hover:text-primary"
-          aria-label={SITE.TITLE}
-        >
-          <Signature class="h-9 w-auto sm:h-10" aria-hidden="true" />
-        </Link>
+        <div class="relative flex w-fit items-center gap-2">
+          <Link
+            href="/"
+            class="flex-shrink-0 transition-colors duration-300 hover:text-primary"
+            aria-label={SITE.TITLE}
+          >
+            <Signature class="h-9 w-auto sm:h-10" aria-hidden="true" />
+          </Link>
+          <HolidayOrnament />
+        </div>
         <p class="text-xs text-muted-foreground sm:text-sm">
           Blending Code, Storytelling & Culture
         </p>

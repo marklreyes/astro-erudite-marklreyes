@@ -1,0 +1,114 @@
+<span data-holiday hidden></span>
+
+<style>
+  /* Out of the flow on phones, so it never pushes the menu to a second line. */
+  [data-holiday] {
+    position: absolute;
+    left: calc(100% + 0.25rem);
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    /* Lines it up with the last stroke of the signature. */
+    transform: translateY(-10%);
+  }
+
+  /* No room between the signature and the menu button. */
+  @media (max-width: 354px) {
+    [data-holiday] {
+      display: none;
+    }
+  }
+
+  @media (min-width: 640px) {
+    [data-holiday] {
+      position: static;
+      width: 1.625rem;
+      height: 1.625rem;
+    }
+  }
+
+  :global(.dark) [data-holiday] {
+    --ornament: var(--ornament-dark);
+  }
+
+  /* The drawing is added by the script, so Astro can't scope it. */
+  [data-holiday] :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-holiday='enter'] :global(svg) {
+      animation: ornament-enter 0.7s ease-out both;
+    }
+  }
+
+  @keyframes ornament-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.4) rotate(-25deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(1.15) rotate(8deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { getHoliday, HOLIDAYS } from '@/lib/holidays'
+
+  // Loaded on demand, so visitors only download a drawing on its holiday.
+  const drawings = import.meta.glob<string>('/brand/source/holidays/*.svg', {
+    query: '?raw',
+    import: 'default',
+  })
+
+  // The site is prebuilt, so the date is checked in the browser. Add
+  // ?holiday=halloween (any id in holidays.ts) to an address to preview one.
+  const preview = new URLSearchParams(location.search).get('holiday')
+  const holiday =
+    HOLIDAYS.find(({ id }) => id === preview) ?? getHoliday(new Date())
+
+  const isFirstThisVisit = (id: string) => {
+    if (preview) return true
+    const key = `holiday-${id}`
+    try {
+      if (sessionStorage.getItem(key)) return false
+      sessionStorage.setItem(key, '1')
+      return true
+    } catch {
+      // Storage is blocked, so skip the entrance instead of repeating it.
+      return false
+    }
+  }
+
+  // The header persists between pages, so this only needs to run once.
+  const show = async () => {
+    const slot = document.querySelector<HTMLElement>('[data-holiday]')
+    const load = holiday && drawings[`/brand/source/holidays/${holiday.id}.svg`]
+    if (!slot || !load) return
+
+    slot.innerHTML = await load()
+    slot.querySelector('svg')?.setAttribute('aria-hidden', 'true')
+    slot.style.setProperty('--ornament-dark', holiday.darkAccent)
+    slot.setAttribute('role', 'img')
+    slot.setAttribute('aria-label', holiday.name)
+    slot.title = holiday.name
+    if (holiday.playful && isFirstThisVisit(holiday.id)) {
+      slot.dataset.holiday = 'enter'
+      // Changing pages moves the header, which would replay the animation.
+      slot.addEventListener('animationend', () => (slot.dataset.holiday = ''), {
+        once: true,
+      })
+    }
+    slot.hidden = false
+  }
+
+  show()
+</script>
