@@ -51,6 +51,12 @@ const {
 				</div>
 			</div>
 			<h1 class="text-xl font-bold text-center mb-6"><RoleRotator class="font-bold" /> Blending Code, Storytelling, and Culture</h1>
+			<Link href="https://www.renterswarehouse.com/search-properties/for-rent/037ffe4a-d8f7-4acb-82bd-afbfaf770544" external={true} class="shake block w-full py-3 px-4 bg-[#0f766e] text-white text-left font-medium rounded-lg transition-colors duration-200">
+				<div class="flex items-center justify-start w-full">
+					<Icon name="lucide:key-round" class="size-4 mr-2" />
+					<span>Rent my condo. Available in January.</span>
+				</div>
+			</Link>
 			<Link href="/contact" class="block w-full py-3 px-4 bg-white text-black text-left font-medium rounded-lg transition-colors duration-200">
 				<div class="flex items-center justify-start w-full">
 					<Icon name="lucide:mail" class="size-4 mr-2" />
@@ -110,5 +116,11 @@ const {
 	.shake {
 		animation: shake 3s ease-in-out infinite;
 		animation-delay: 1.5s;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.shake {
+			animation: none;
+		}
 	}
 </style>
